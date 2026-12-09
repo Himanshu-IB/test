@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>For Palak 💌</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:"Comic Sans MS","Chalkboard SE",cursive}
+body{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:16px;background:linear-gradient(135deg,#ffd6e7,#ffeaf4,#e5d4ff);overflow-x:hidden;color:#a3245c}
+.card{background:#fff;border-radius:28px;padding:20px;width:100%;max-width:360px;text-align:center;box-shadow:0 15px 40px #ff6fa555;position:relative;z-index:1}
+#panda{width:170px;animation:bounce 1.4s infinite;transition:width .3s}
+#panda.small{width:90px}
+@keyframes bounce{50%{translate:0 -10px}}
+.screen{display:none}.screen.active{display:block;animation:pop .5s}
+@keyframes pop{from{opacity:0;scale:.7}to{opacity:1;scale:1}}
+h1{font-size:23px;margin:10px 0}
+button{border:0;border-radius:50px;padding:12px 28px;font-size:18px;cursor:pointer;background:#ff4f8b;color:#fff;margin:8px}
+button:disabled{opacity:.4}
+#no{background:#ddd;color:#555;transition:left .25s,top .25s}
+.jump{animation:jump .35s}
+@keyframes jump{50%{translate:0 -45px;rotate:15deg}}
+.head{display:flex;justify-content:space-between;align-items:center}
+.head button{padding:4px 14px;margin:0}
+.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin:12px 0}
+.grid button{margin:0;padding:7px 0;font-size:14px;background:#fff0f6;color:#a3245c}
+.grid button.sel{background:#ff4f8b;color:#fff}
+.act{display:block;width:100%;margin:10px 0;padding:16px;font-size:21px}
+input,textarea{width:100%;border:2px solid #ffc2da;border-radius:14px;padding:10px;font-size:16px;margin:6px 0}
+.heart{position:fixed;bottom:-40px;animation:float 6s linear forwards;pointer-events:none}
+@keyframes float{to{translate:0 -115vh;rotate:360deg;opacity:0}}
+</style>
+</head>
+<body>
+<div class="card">
+  <svg id="panda" viewBox="0 0 200 230" aria-label="Boy panda holding a rose">
+    <ellipse cx="70" cy="212" rx="24" ry="15" fill="#252525"/>
+    <ellipse cx="130" cy="212" rx="24" ry="15" fill="#252525"/>
+    <ellipse cx="100" cy="175" rx="52" ry="45" fill="#fff" stroke="#252525" stroke-width="4"/>
+    <circle cx="48" cy="48" r="23" fill="#252525"/>
+    <circle cx="152" cy="48" r="23" fill="#252525"/>
+    <ellipse cx="100" cy="92" rx="70" ry="62" fill="#fff" stroke="#252525" stroke-width="4"/>
+    <path d="M58 45 Q65 5 105 8 Q142 12 144 45 Q100 28 58 45Z" fill="#4a7dff"/>
+    <path d="M125 35 Q165 28 176 50 Q150 48 132 47Z" fill="#2f5bd0"/>
+    <ellipse cx="70" cy="90" rx="17" ry="21" fill="#252525" transform="rotate(30 70 90)"/>
+    <ellipse cx="130" cy="90" rx="17" ry="21" fill="#252525" transform="rotate(-30 130 90)"/>
+    <circle cx="74" cy="87" r="7" fill="#fff"/>
+    <circle cx="126" cy="87" r="7" fill="#fff"/>
+    <circle cx="75" cy="88" r="4" fill="#252525"/>
+    <circle cx="125" cy="88" r="4" fill="#252525"/>
+    <ellipse cx="100" cy="109" rx="9" ry="6" fill="#252525"/>
+    <path d="M86 121 Q93 131 100 121 Q107 131 114 121" fill="none" stroke="#252525" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="50" cy="115" r="9" fill="#ff9fc0"/>
+    <circle cx="150" cy="115" r="9" fill="#ff9fc0"/>
+    <path d="M100 160 L75 148 L75 173Z M100 160 L125 148 L125 173Z" fill="#e6396f"/>
+    <circle cx="100" cy="160" r="7" fill="#b92555"/>
+    <path d="M137 190 L164 145" stroke="#3a9b52" stroke-width="5"/>
+    <ellipse cx="160" cy="167" rx="10" ry="5" fill="#3a9b52"/>
+    <circle cx="166" cy="140" r="15" fill="#ff3d6e"/>
+    <path d="M158 140 Q166 128 174 140 Q166 150 163 141 Q167 136 169 141" fill="none" stroke="#a91743" stroke-width="2.5"/>
+    <ellipse cx="55" cy="178" rx="15" ry="29" fill="#252525" transform="rotate(25 55 178)"/>
+    <ellipse cx="138" cy="183" rx="27" ry="14" fill="#252525" transform="rotate(-15 138 183)"/>
+  </svg>
+
+  <div class="screen active" id="ask">
+    <h1>Palak, will you go on a date with me? 💕</h1>
+    <button id="yes">Yes 💖</button>
+    <button id="no">No 🙈</button>
+  </div>
+
+  <div class="screen" id="cal">
+    <h1>Yayy! Pick a date 📅</h1>
+    <div class="head">
+      <button id="prev">‹</button><b id="month"></b><button id="next">›</button>
+    </div>
+    <div class="grid" id="days"></div>
+    <input type="time" id="time" value="18:00">
+    <button id="go" disabled>Next 💌</button>
+  </div>
+
+  <div class="screen" id="plan">
+    <h1>What shall we do? 🤗</h1>
+    <button class="act" data-act="Movie 🎬">Movie 🎬</button>
+    <button class="act" data-act="Cafe ☕">Cafe ☕</button>
+    <button class="act" data-act="Bowling 🎳">Bowling 🎳</button>
+  </div>
+
+  <div class="screen" id="noteBox">
+    <h1>Leave a little note 📝</h1>
+    <textarea id="note" rows="4" placeholder="Anything you want to tell me..."></textarea>
+    <button id="send">Send 💌</button>
+    <p id="status"></p>
+  </div>
+
+  <div class="screen" id="done">
+    <h1>It's a date, Palak! 🥰</h1>
+    <p id="summary"></p>
+  </div>
+</div>
+
+<script>
+const EMAIL = "himanshusamal696@gmail.com";
+const $ = id => document.getElementById(id);
+function show(id){
+  document.querySelectorAll(".screen").forEach(s => s.classList.toggle("active", s.id === id));
+  $("panda").classList.toggle("small", id !== "ask" && id !== "done");
+}
+
+const no = $("no");
+function run(e){
+  e.preventDefault();
+  if (no.parentNode !== document.body) {
+    const r = no.getBoundingClientRect();
+    document.body.appendChild(no);
+    Object.assign(no.style, {position:"fixed", zIndex:5, margin:0, left:r.left+"px", top:r.top+"px"});
+    no.offsetWidth;
+  }
+  const y = $("yes").getBoundingClientRect();
+  let x, t, i = 0;
+  do {
+    x = 10 + Math.random() * (innerWidth - no.offsetWidth - 20);
+    t = 10 + Math.random() * (innerHeight - no.offsetHeight - 20);
+  } while (++i < 50 && x < y.right+20 && x+no.offsetWidth > y.left-20 && t < y.bottom+20 && t+no.offsetHeight > y.top-20);
+  no.style.left = x+"px";
+  no.style.top = t+"px";
+  no.classList.remove("jump"); no.offsetWidth; no.classList.add("jump");
+}
+["pointerenter","pointerdown","click"].forEach(ev => no.addEventListener(ev, run));
+
+$("yes").onclick = () => { no.remove(); show("cal"); draw(); for(let i=0;i<25;i++) heart(); };
+
+const today = new Date(); today.setHours(0,0,0,0);
+let view = new Date(today.getFullYear(), today.getMonth(), 1), picked, activity;
+function draw(){
+  const y = view.getFullYear(), m = view.getMonth();
+  $("month").textContent = view.toLocaleString("en-IN",{month:"long",year:"numeric"});
+  $("days").innerHTML = ["S","M","T","W","T","F","S"].map(d=>`<b>${d}</b>`).join("")
+    + "<span></span>".repeat(view.getDay());
+  for (let d=1; d<=new Date(y,m+1,0).getDate(); d++){
+    const date = new Date(y,m,d), b = document.createElement("button");
+    b.textContent = d;
+    b.disabled = date < today;
+    if (picked && +picked === +date) b.className = "sel";
+    b.onclick = () => { picked = date; $("go").disabled = false; draw(); };
+    $("days").appendChild(b);
+  }
+  $("prev").disabled = view <= today;
+}
+$("prev").onclick = () => { view.setMonth(view.getMonth()-1); draw(); };
+$("next").onclick = () => { view.setMonth(view.getMonth()+1); draw(); };
+$("go").onclick = () => show("plan");
+document.querySelectorAll(".act").forEach(b => b.onclick = () => {
+  activity = b.dataset.act;
+  show("noteBox");
+});
+
+$("send").onclick = async () => {
+  const when = picked.toDateString() + " at " + ($("time").value || "any time");
+  const note = $("note").value || "No note";
+  $("send").disabled = true;
+  $("status").textContent = "Sending...";
+  try {
+    const res = await fetch("https://formsubmit.co/ajax/" + EMAIL, {
+      method: "POST",
+      headers: {"Content-Type":"application/json", Accept:"application/json"},
+      body: JSON.stringify({_subject:"💖 Palak said YES!", Date:when, Plan:activity, Note:note})
+    });
+    const data = await res.json();
+    if (String(data.success) !== "true") throw new Error(data.message);
+    $("summary").textContent = activity + " on " + when + " 💕";
+    show("done");
+  } catch (err) {
+    const body = encodeURIComponent("Date: "+when+"\nPlan: "+activity+"\nNote: "+note);
+    $("status").innerHTML = `<span></span><br><a href="mailto:${EMAIL}?subject=Palak%20said%20YES&body=${body}">Tap to send by email</a>`;
+    $("status").firstChild.textContent = "Couldn't send: " + err.message;
+    $("send").disabled = false;
+  }
+};
+
+function heart(){
+  const h = document.createElement("div");
+  h.className = "heart";
+  h.textContent = ["💖","🐼","🎋","✨"][Math.random()*4|0];
+  h.style.left = Math.random()*95+"vw";
+  h.style.fontSize = 14+Math.random()*22+"px";
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(), 6500);
+}
+setInterval(heart, 500);
+</script>
+</body>
+</html>
